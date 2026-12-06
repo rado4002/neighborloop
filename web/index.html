@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>NeighborLoop</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/participation.js" defer></script>
+  <script src="/pulse.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">∞</span>NeighborLoop</div>
+    <span class="small muted">Local demo · fictional participants</span>
+  </header>
+  <div class="shell">
+    <aside class="side">
+      <nav class="nav" aria-label="Workspace">
+        <button type="button" data-page="pulse" aria-current="page"><span aria-hidden="true">✦</span> Campus Pulse</button>
+        <button type="button" data-page="idea" data-amina-only><span aria-hidden="true">＋</span> Express an Idea</button>
+        <button type="button" data-page="canvas-v3" data-amina-only><span aria-hidden="true">◇</span> Opportunity Canvas</button>
+        <button type="button" data-page="activity"><span aria-hidden="true">✉</span> Participation &amp; Activity</button>
+      </nav>
+    </aside>
+    <main id="content" class="content" tabindex="-1">
+      <p id="notice" role="status" aria-atomic="true"></p>
+      <section id="pulse">
+        <div class="hero">
+          <p class="eyebrow">Campus Pulse</p>
+          <h1 tabindex="-1">Good things start with someone saying, <i>“What if?”</i></h1>
+          <p>Find a new hobby, share what you know, or make a small idea real. No pressure to lead anything.</p>
+          <div class="actions">
+            <button class="primary" type="button" data-page="idea" data-amina-only>Start with an idea</button>
+            <button type="button" id="browse">Explore campus activities</button>
+          </div>
+        </div>
+        <h2 tabindex="-1" id="feed-heading">What’s happening around you?</h2>
+        <div class="pulse-tools">
+          <div class="pulse-filters" id="pulse-filters" role="group" aria-label="Filter Campus Pulse">
+            <button type="button" data-filter="all" aria-pressed="true" aria-controls="feed">Everything</button>
+            <button type="button" data-filter="soon" aria-pressed="false" aria-controls="feed">Happening soon</button>
+            <button type="button" data-filter="idea" aria-pressed="false" aria-controls="feed">Ideas looking for people</button>
+            <button type="button" data-filter="recent" aria-pressed="false" aria-controls="feed">Memories</button>
+          </div>
+          <input type="search" id="pulse-search" aria-label="Search Campus Pulse" aria-controls="feed"
+            placeholder="Search Campus Pulse…" autocomplete="off">
+        </div>
+        <p id="feed-empty" class="muted" role="status"></p>
+        <div class="grid" id="feed"></div>
+      </section>
+      <section id="idea" class="workspace" hidden>
+        <p class="eyebrow">Express an Idea</p>
+        <h1 tabindex="-1">What would you love to make happen?</h1>
+        <p class="muted">A half-formed idea is enough. You don’t need to be the organizer.</p>
+        <form class="card flow" id="intention">
+          <label for="intention-text">Your idea, in your words</label>
+          <textarea id="intention-text" rows="4" maxlength="2000" required aria-describedby="intention-help"></textarea>
+          <p id="intention-help" class="muted small">For example, “I want to learn Python with other beginners on weekends.”</p>
+          <div class="actions"><button type="submit" class="primary">Save and see what’s possible →</button></div>
+        </form>
+        <section id="options" class="flow" hidden>
+          <h2 tabindex="-1" id="options-heading">See what already exists</h2>
+          <p class="muted" id="options-note"></p>
+          <div id="matches" class="grid"></div>
+          <button type="button" data-page="canvas-v3" class="primary">Explore a new idea →</button>
+        </section>
+      </section>
+      <section id="canvas-v3" hidden>
+        <div class="card canvas-intro">
+          <div class="card-top">
+            <p class="eyebrow">Opportunity Canvas</p>
+            <span class="status recap">Private draft</span>
+          </div>
+          <h1 id="canvas-v3-title" tabindex="-1">Shape your opportunity</h1>
+          <p id="canvas-v3-purpose"></p>
+          <div class="actions">
+            <button type="button" class="primary" id="canvas-v3-edit" hidden>Create opportunity</button>
+            <button type="button" data-page="canvas">Open workshop demo</button>
+          </div>
+        </div>
+        <button type="button" id="canvas-v3-retry" hidden>Reload Canvas</button>
+        <div id="canvas-v3-work" class="canvas-layout" hidden>
+          <div>
+            <div class="card-top">
+              <h2 tabindex="-1" id="canvas-v3-needs">What do you need?</h2>
+              <button type="button" class="primary" id="canvas-v3-add">Add requirement</button>
+            </div>
+            <p class="muted small">Identify what is missing and secure each contribution separately.</p>
+            <p class="canvas-mobile-count small" id="canvas-v3-short-count"></p>
+            <div id="canvas-v3-requirements"></div>
+          </div>
+          <aside class="canvas-overview" aria-label="Opportunity overview">
+            <section class="card flow">
+              <h2>Requirement overview</h2>
+              <p id="canvas-v3-total"></p>
+              <dl id="canvas-v3-counts"></dl>
+              <p class="small muted">Counts describe listed requirements. Event confirmation and attendance are separate.</p>
+            </section>
+            <section class="card flow canvas-next">
+              <h2>Next action</h2>
+              <p id="canvas-v3-next"></p>
+              <button type="button" id="canvas-v3-jump" hidden>Go to requirement</button>
+            </section>
+            <section class="card flow">
+              <div class="card-top">
+                <h2>Private notes</h2>
+                <button type="button" id="canvas-v3-notes">Edit private notes</button>
+              </div>
+              <p id="canvas-v3-notes-text"></p>
+              <img id="canvas-v3-photo" alt="Private draft photo" hidden>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section id="canvas" class="workspace" hidden>
+        <p class="eyebrow">Workshop demo</p>
+        <h1 tabindex="-1">Shape your opportunity</h1>
+        <button type="button" data-page="canvas-v3">Back to Opportunity Canvas</button>
+        <p class="muted" id="canvas-intention"></p>
+        <div id="canvas-start" class="card flow" hidden>
+          <p>Save your idea and check existing activities before starting a draft.</p>
+          <button type="button" class="primary" data-page="idea">Go to Express an Idea</button>
+        </div>
+        <section class="card flow" id="ai-assistance" hidden aria-labelledby="ai-heading">
+          <h2 id="ai-heading">AI assistance</h2>
+          <p class="muted small" id="ai-availability"></p>
+          <button type="button" id="suggest" hidden>Suggest a workshop</button>
+          <p id="ai-message" class="small" role="status"></p>
+          <section class="flow" id="ai-preview" hidden aria-labelledby="ai-title">
+            <div class="card-top">
+              <h3 id="ai-title" tabindex="-1"></h3>
+              <span class="status ai-label">Assumed · AI suggestion</span>
+            </div>
+            <label for="ai-purpose">Suggested purpose</label>
+            <textarea id="ai-purpose" rows="2" maxlength="2000" readonly required></textarea>
+            <label for="ai-trial">Suggested first trial</label>
+            <textarea id="ai-trial" rows="2" maxlength="2000" readonly required></textarea>
+            <div class="flow"><span class="status">Known · published evidence</span><div id="ai-evidence" class="flow"></div></div>
+            <div class="flow" id="ai-assumptions"></div>
+            <span class="status pending">Unconfirmed</span>
+            <p id="ai-requirements"></p>
+            <label for="ai-questions" id="ai-questions-label" hidden>Additional open questions</label>
+            <textarea id="ai-questions" rows="2" maxlength="400" hidden></textarea>
+            <div class="actions">
+              <button type="button" class="primary" id="apply-suggestion">Apply suggestion</button>
+              <button type="button" id="edit-suggestion">Edit suggestion</button>
+              <button type="button" id="reject-suggestion">Reject suggestion</button>
+            </div>
+          </section>
+        </section>
+        <form id="draft" class="flow" hidden>
+          <div class="card flow" id="draft-conflict" hidden>
+            <p role="status">This draft changed in another tab. Your edits are still here. Reloading will replace them with the latest saved draft.</p>
+            <button type="button" id="reload-draft">Reload latest draft</button>
+          </div>
+          <section class="card flow" aria-labelledby="plan-heading">
+            <div class="card-top">
+              <h2 id="plan-heading" tabindex="-1">Your proposal</h2>
+              <span class="status pending" id="draft-state">Draft idea</span>
+            </div>
+            <label for="purpose">Purpose</label>
+            <textarea id="purpose" rows="2" maxlength="2000" required></textarea>
+            <label for="first-trial">Proposed first trial</label>
+            <textarea id="first-trial" rows="2" maxlength="2000" required></textarea>
+          </section>
+          <fieldset class="card flow">
+            <legend>Supporting contributions</legend>
+            <p class="small muted">Known information comes from published records. Selecting a source does not assign a role or reserve a room.</p>
+            <p id="source-note" class="status pending" hidden></p>
+            <p id="empty-sources" class="muted" hidden>No eligible contributions were found. You can still shape and save your idea.</p>
+            <div id="sources"></div>
+          </fieldset>
+          <section class="card flow" aria-labelledby="open-heading">
+            <div class="card-top">
+              <h2 id="open-heading" tabindex="-1">What still needs to be confirmed?</h2>
+              <span class="status pending">Unconfirmed</span>
+            </div>
+            <p id="python-unknowns">Review teaching and room-request decisions in Participation &amp; Activity. Timing, room approval, and a willing organizer are still open. You can stay a learner.</p>
+            <label for="unknowns">Other open questions</label>
+            <p class="small muted" id="planning-note">Note a proposed time and place here if you have them. They stay unconfirmed when you save.</p>
+            <textarea id="unknowns" rows="2" maxlength="2000" aria-describedby="planning-note"></textarea>
+            <div class="flow" id="draft-photo-area" hidden>
+              <label for="draft-photo">Add a photo (optional)</label>
+              <input id="draft-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="draft-photo-help">
+              <p class="small muted" id="draft-photo-help">Use a JPG, PNG, or WebP up to 10 MB. The photo stays in your draft.</p>
+              <p class="small muted" id="draft-photo-message" role="status"></p>
+              <img id="draft-photo-preview" alt="Photo attached to this draft" hidden>
+              <button type="button" id="draft-photo-remove" hidden>Remove photo</button>
+            </div>
+          </section>
+          <div class="card actions">
+            <button class="primary" type="submit">Save draft</button>
+            <button type="button" id="review-invitations" data-page="activity" hidden>Review invitations</button>
+            <button type="button" class="warn" id="discard">Discard draft</button>
+          </div>
+        </form>
+      </section>
+      <section id="activity" class="workspace" hidden>
+        <h1 tabindex="-1">Participation &amp; Activity</h1>
+        <div class="card flow">
+          <label for="demo-perspective">Demo perspective</label>
+          <select id="demo-perspective">
+            <option value="amina">Amina · learner</option>
+            <option value="patrick">Patrick · potential teacher</option>
+            <option value="daniel">Daniel · club contact</option>
+            <option value="observer">Campus visitor</option>
+          </select>
+          <p class="small muted">Switch fictional roles to test each person’s decisions. Invitations stay in this local demo.</p>
+        </div>
+        <div class="card flow" data-amina-only>
+          <h2>Your opportunity</h2>
+          <p id="participation-state"></p>
+          <button type="button" data-page="canvas-v3">Open Opportunity Canvas</button>
+        </div>
+        <section id="canvas-v3-inbox" class="flow" aria-label="Canvas invitations" hidden></section>
+        <div class="flow" id="participation-list"></div>
+        <p id="participation-empty" class="muted" role="status" hidden>You have no invitations in this demo workspace.</p>
+      </section>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title" tabindex="-1"></h2>
+    <div class="flow" id="dialog-body"></div>
+    <form method="dialog" class="actions" id="dialog-actions">
+      <button id="dialog-confirm" class="warn" value="confirm" hidden>Discard draft</button>
+      <button id="dialog-close" value="close" formnovalidate>Close</button>
+    </form>
+  </dialog>
+</body>
+</html>
